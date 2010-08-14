@@ -39,10 +39,19 @@ software may vary.
 
         rsync -az --delete rsync://master.pgxn.org/pgxn /usr/local/pgxn
 
-* Next I wanted to be sure that mirrors are kept up-to-date. So I set up a cron
-job to run once a day that outputs the current time to a file in the `meta` directory:
+* Next I wanted to be sure that mirrors are kept up-to-date. So I set up a
+  daily cron job to run once a day that timestamps a file in the master mirror
+  and then runs
+  [`check_mirrors`](http://github.com/theory/pgxn/blob/master/bin/check_mirrors)
+  to validate all the mirrors.
 
+        # Update the timestamp.
         perl -le 'print scalar time' > /var/www/master.pgxn.org/meta/timestamp
         echo '# Do not delete this file' >> /var/www/master.pgxn.org/meta/timestamp
 
-Now to write a script that checks the health of each mirror.
+        # Check all mirrors.
+        /usr/local/pgxn/bin/check_mirrors /var/www/master.pgxn.org/meta/mirrors.json
+
+  The script depends on the `mirrors.json` file, which lists all the existing
+  mirrors. For now this file is edited manually, but will be maintained by the
+  management application once it's written.
