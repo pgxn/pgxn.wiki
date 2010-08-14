@@ -25,6 +25,9 @@ software may vary.
         	refuse options = checksum dry-run
         	dont compress = *.gz *.tgz *.zip *.z *.rpm *.deb *.iso *.bz2 *.tbz *.pgz
 
+  Much of this is boilerplate, but note especially the addition of "*.pgz" to
+  the "dont compress" directive.
+
 * Create the user "rsync" and enable `rsync`:
 
         useradd -m rsync -s /bin/bash
