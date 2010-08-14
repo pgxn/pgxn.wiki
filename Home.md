@@ -2,4 +2,4 @@
 in development. This wiki provides documentation for administrators who wish
 to create their own distribution networks using the PGXN code.
 
-[[Master Mirror Setup]]
+* [[Master Mirror Setup]]
