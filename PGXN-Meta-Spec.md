@@ -174,15 +174,6 @@ describes the version number of packages or distributions. Restrictions on
 format are described in detail in the [Version Format](#version_format)
 section.
 
-<div id="version_range"></div>
-Version Range
--------------
-
-The *Version Range* type is a subtype of [String](#string). It describes a
-range of [Versions](#version_string) that may be present or installed to
-fulfill prerequisites. It is specified in detail in the
-[Version Ranges](#version_ranges) section.
-
 <div id="structure"></div>
 Structure
 =========
@@ -501,7 +492,7 @@ distribution. The keys are phases of activity, such as `configure`, `build`,
 of prerequisite relationship such as `requires`, `recommends`, or `suggests`,
 and the values provide sets of prerequisite relations. The sets of relations
 **must** be specified as a [Map](#map) of extension names to
-[Version Ranges](#version_range).
+[Versions](#version_string).
 
 The full definition for this field is given in the [Prereq Spec](#prereqs)
 section.
@@ -661,31 +652,6 @@ This format has the benefit not only of being fully specified, but also that
 it is supported by PostgreSQL itself. Please see
 [the specification](http://semver.org/) for all details on the format.
 
-<div id="version_ranges"></div>
-Version Ranges
---------------
-
-Some fields ([prereqs](#prereqs)) indicate the particular version(s) of some
-other extensions that may be required as prerequisites. This section details
-the [Version Ranges](#version_range) type used to provide this information.
-
-The simplest format for a [Version Ranges](#version_range) is just a
-[Version](#version_string) itself, e.g. `2.4.0`. This means that **at least**
-version 2.4.0 must be present. To indicate that **any** version of a
-prerequisite is okay, even if the prerequisite doesn't define a version at
-all, use the version `0`.
-
-Alternatively, a [Version Ranges](#version_range) **may** use the operators
-`<` (less than), `<=` (less than or equal), `>` (greater than), `>=` (greater
-than or equal), `==` (equal), and `!=` (not equal). For example, the
-specification `< 2.0.0` means that any version of the prerequisite less than
-2.0.0 is suitable.
-
-For more complicated situations, version specifications **may** be `AND`-ed
-together using commas. The specification `<= 1.2.0, != 1.5.0, < 2.0.0`
-indicates a version that must be **at least** 1.2.0, **less than** 2.0.0, and
-**not equal to** 1.5.0.
-
 <div id="prerequisites"></div>
 Prerequisites
 =============
@@ -782,11 +748,6 @@ phases.
   <dt>suggests</dt>
   <dd><p>These dependencies are optional, but are suggested for enhanced
   operation of the described distribution.</p></dd>
-
-  <dt>conflicts</dt>
-  <dd><p>These libraries cannot be installed when the phase is in operation.
-  This is a very rare situation, and the <code>conflicts</code> relationship
-  should be used with great caution, or not at all.</p></dd>
 </dl>
 
 <div id="prereq_resolution"></div>
@@ -795,8 +756,6 @@ Merging and Resolving Prerequisites
 
 Whenever metadata consumers merge prerequisites, they should be merged in a
 way that preserves the intended semantics of the prerequisite structure.
-Generally, this means `AND`ing the version specifications using commas,
-as described in the [Version Ranges](#version_ranges) section.
 
 Another subtle error that can occur when resolving prerequisites comes from
 the way that extensions in prerequisites are indexed to distribution files on
