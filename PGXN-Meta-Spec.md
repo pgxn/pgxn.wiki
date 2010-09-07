@@ -495,7 +495,7 @@ and the values provide sets of prerequisite relations. The sets of relations
 **must** be specified as a [Map](#map) of extension names to
 [Versions](#version_string).
 
-The full definition for this field is given in the [Prereq Spec](#prereqs)
+The full definition for this field is given in the [Prereq Spec](#prereq_spec)
 section.
 
 <div id="provides"></div>
