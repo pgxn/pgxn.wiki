@@ -503,7 +503,7 @@ section.
 
 Example:
 
-  "provides": {
+    "provides": {
       "pgtap": {
         "file": "sql/pgtap.sql.in",
         "version": "0.2.4"
