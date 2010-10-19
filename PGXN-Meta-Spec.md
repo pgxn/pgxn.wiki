@@ -25,6 +25,16 @@ Synopsis
              }
           }
        },
+       "provides": {
+         "pgtap": {
+           "file": "sql/pgtap.sql",
+           "version": "0.2.4"
+         },
+         "schematap": {
+           "file": "sql/schematap.sql",
+           "version": "0.2.4"
+         }
+       },
        "resources": {
           "homepage": "http://pgtap.org/",
           "bugtracker": {
@@ -54,7 +64,7 @@ Synopsis
 Description
 ===========
 
-This document describes version 1.0.0dev of the PGXN distribution metadata
+This document describes version 1.0.0dev2 of the PGXN distribution metadata
 specification, also known as the "PGXN Meta Spec." This document is in flux,
 and may change before version 1.0.0. At that time, it will be considered
 stable, and any revisions to this specification for typo corrections and prose
@@ -170,7 +180,7 @@ Version
 -------
 
 A *Version* is a subtype of [String](#string) containing a value that
-describes the version number of packages or distributions. Restrictions on
+describes the version number of extensions or distributions. Restrictions on
 format are described in detail in the [Version Format](#version_format)
 section.
 
@@ -505,11 +515,12 @@ Example:
 
     "provides": {
       "pgtap": {
-        "file": "sql/pgtap.sql.in",
+        "file": "sql/pgtap.sql",
         "version": "0.2.4"
       },
       "schematap": {
-        "file": "sql/schematap.sql.in"
+        "file": "sql/schematap.sql",
+        "version": "0.2.4"
       }
     }
 
@@ -520,17 +531,17 @@ is used by PGXN to build indexes identifying in which distributions various
 extensions can be found.
 
 The keys of `provides` are extension names that can be found within the
-distribution. The values are [Maps](#map) with the following valid subkeys:
+distribution. The values are [Maps](#map) with the following required subkeys:
 
 <dl>
   <dt>file</dt>
-  <dd><p>This field is required. The value must contain a relative file path
-  from the root of the distribution to the file containing the extension.
-  The path <strong>must be</strong> specified with unix conventions.</p></dd>
+  <dd><p>The value must contain a relative file path from the root of the
+  distribution to the file containing the extension. The path <strong>must
+  be</strong> specified with unix conventions.</p></dd>
 
   <dt>version</dt>
   <dd><p>This field contains a <a href="#version_string">Version</a> for the
-  package, if one exists.</p></dd>
+  extension. All extensions must have versions.</p></dd>
 </dl>
 
 <div id="release_status"></div>
