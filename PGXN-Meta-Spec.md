@@ -39,7 +39,7 @@ Synopsis
        "generated_by": "David E. Wheeler",
        "meta-spec": {
           "version": "1.0.0",
-          "url": "http://github.com/theory/pgxn/wiki/PGXN-Meta-Spec"
+          "url": "http://pgxn.org/meta/spec.txt"
        },
        "tags": [
           "testing",
@@ -54,7 +54,7 @@ Synopsis
 Description
 ===========
 
-This document describes version 1.0.0dev of the PGXN distribution metadata
+This document describes version 1.0.0dev2 of the PGXN distribution metadata
 specification, also known as the "PGXN Meta Spec." This document is in flux,
 and may change before version 1.0.0. At that time, it will be considered
 stable, and any revisions to this specification for typo corrections and prose
@@ -335,7 +335,7 @@ Example:
 
     "meta-spec": {
       "version": "1.0.0",
-      "url": "http://github.com/theory/pgxn/wiki/PGXN-Meta-Spec"
+      "url": "http://pgxn.org/meta/spec.txt"
     }
 
 (Spec 1) [required] {[Map](#map)}
