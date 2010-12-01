@@ -8,9 +8,9 @@ What features do *you* want to see in [PGXN](http://pgxn.org/)? Feel free to go 
 * Show license befor installing
 * List everything installed
 * List of dependencies
-* Auto-reporting of intallation/testing errors
+* Auto-reporting of installation/testing errors
 * Auto-conversion of docs to HTML and installation into PGDOC/html.
-* Bundles of extnsions
+* Bundles of extensions
 * bundle creation should have an -a option, which simply takes all the
   extensions which you've installed on the current machine into a file
   1. you work on you dev version
@@ -20,3 +20,8 @@ What features do *you* want to see in [PGXN](http://pgxn.org/)? Feel free to go 
   5. you copy that to the prod machines, maybe using puppet
   6. you execute it on the prod machines to install any missing pieces
   7. Which brings up the idea of a Puppet/Chef integration
+* Web interface for repo browsing and admin
+* PGXN mailing list
+* Subscribe to distribution updates email notification (possibly auto-subscribe to any distro installed)
+* Ability to choose alpha/beta extensions for testing
+* List supported PostgreSQL versions per extension
