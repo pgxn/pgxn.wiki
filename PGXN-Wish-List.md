@@ -21,7 +21,6 @@ What features do *you* want to see in [PGXN](http://pgxn.org/)? Feel free to go 
   6. you execute it on the prod machines to install any missing pieces
   7. Which brings up the idea of a Puppet/Chef integration
 * Web interface for repo browsing and admin
-* PGXN mailing list
 * Subscribe to distribution updates email notification (possibly auto-subscribe to any distro installed)
 * Ability to choose alpha/beta extensions for testing
 * List supported PostgreSQL versions per extension
