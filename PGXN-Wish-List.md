@@ -1,6 +1,7 @@
 What features do *you* want to see in [PGXN](http://pgxn.org/)? Feel free to go completely blue sky here. Whatever you can imagine as something that would be great to have for an extension distribution and installation network, add it to this list!
 
 * Integration with Dim's code
+* PL/ based client to fetch/compile/install an extension
 * md5/sha1/whatever verification
 * signed key verification
 * One-click installer
