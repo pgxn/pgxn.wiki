@@ -24,3 +24,4 @@ What features do *you* want to see in [PGXN](http://pgxn.org/)? Feel free to go 
 * Subscribe to distribution updates email notification (possibly auto-subscribe to any distro installed)
 * Ability to choose alpha/beta extensions for testing
 * List supported PostgreSQL versions per extension
+* Windows binary versions auto-built upon submission
