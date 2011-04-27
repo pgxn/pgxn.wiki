@@ -23,10 +23,9 @@ software may vary.
         	transfer logging = no
         	timeout = 600
         	refuse options = checksum dry-run
-        	dont compress = *.gz *.tgz *.zip *.z *.rpm *.deb *.iso *.bz2 *.tbz *.pgz
+        	dont compress = *.gz *.tgz *.zip *.z *.rpm *.deb *.iso *.bz2 *.tbz
 
-  Much of this is boilerplate, but note especially the addition of "*.pgz" to
-  the "dont compress" directive.
+  Much of this is boilerplate.
 
 * Create the user "rsync" and enable `rsync`:
 
