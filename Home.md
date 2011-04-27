@@ -4,3 +4,4 @@ to create their own distribution networks using the PGXN code.
 
 * [[PGXN Meta Spec]]
 * [[Master Mirror Setup]]
+* [[PGXN Wish List]]
